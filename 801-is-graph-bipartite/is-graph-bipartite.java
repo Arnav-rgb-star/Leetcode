@@ -6,10 +6,10 @@ class Solution {
 
         for(int i:graph[start]){
             if(color[i]==-1){
-                if(dfs(i,graph,1-c)) return true;
-            }else if(color[i]==color[start]) return true;
+                if(!dfs(i,graph,1-c)) return false;
+            }else if(color[i]==color[start]) return false;
         }
-        return false;
+        return true;
     }
 
     public boolean isBipartite(int[][] graph) {
@@ -20,7 +20,7 @@ class Solution {
 
         for(int i=0;i<n;i++){
             if(color[i]==-1){
-                if(dfs(i,graph,0)) return false;
+                if(!dfs(i,graph,0)) return false;
             }
         }
         return true;
